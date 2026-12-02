@@ -1,0 +1,20 @@
+--- a/html/cgi-bin/ovpnmain.cgi
++++ b/html/cgi-bin/ovpnmain.cgi
+@@ -3675,7 +3675,7 @@
+     &General::readhasharray("${General::swroot}/ovpn/ovpnconfig", \%confighash);
+ 
+     if ($cgiparams{'ACTION'} eq $Lang::tr{'edit'}) {
+-		if (! $confighash{$cgiparams{'KEY'}}[0]) {
++		if (! defined $confighash{$cgiparams{'KEY'}}) {
+ 		    $errormessage = $Lang::tr{'invalid key'};
+ 		    goto VPNCONF_END;
+ 		}
+@@ -4395,7 +4395,7 @@
+ 	    $key = &General::findhasharraykey (\%confighash);
+ 	    foreach my $i (0 .. 43) { $confighash{$key}[$i] = "";}
+ 	}
+-	$confighash{$key}[0] 		= $cgiparams{'ENABLED'};
++	$confighash{$key}[0] 		= $cgiparams{'ENABLED'} || 'off';
+ 	$confighash{$key}[1] 		= $cgiparams{'NAME'};
+ 	if ((! $cgiparams{'KEY'}) && $cgiparams{'AUTH'} ne 'psk') {
+ 	    $confighash{$key}[2] 	= $cgiparams{'CERT_NAME'};

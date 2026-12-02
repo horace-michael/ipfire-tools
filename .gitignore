@@ -1,0 +1,52 @@
+# IDE, Editor and OS Files
+.vscode/
+.history/
+.DS_Store
+config/.DS_Store
+*~
+*.bak
+*.bak.*
+*.tmp
+
+# Python Artifacts
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+var/log/*.log
+
+# Build Artifacts & Staging
+templates/
+build/
+src_staging/
+files.tar.xz
+*.ipfire
+*.sha256
+ROOTFILES
+*.tar.xz
+
+# Data Snapshots & Local Databases
+**/Snapshots/*.json
+*_v*_HW_inventory_master.json
+
+# Environment Secrets
+.env
+
+# Security Boundaries
+CLAUDE.md
+.config/
+**/config.yml
+**/tea.conf
+
+# Private by policy: never in this public repository
+# AI session context and tool settings
+.claude/
+.mcp.json
+Claude*.md
+MEMORY.md
+memory/
+# maintainer notes and development documents
+docs/dev/
+doc/dev/
+**/dev/

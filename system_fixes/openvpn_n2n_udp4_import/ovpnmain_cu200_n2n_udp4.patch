@@ -1,0 +1,11 @@
+--- a/html/cgi-bin/ovpnmain.cgi
++++ b/html/cgi-bin/ovpnmain.cgi
+@@ -3496,6 +3496,8 @@
+ $n2novpnsub[1] =~ s/\n|\r//g;
+ $n2novpnsub[2] =~ s/\n|\r//g;
+ $n2nproto[0] =~ s/\n|\r//g;
++# Strip the address family suffix (udp4, tcp4)
++$n2nproto[0] =~ s/^(udp|tcp)4$/$1/;
+ $n2nport[1] =~ s/\n|\r//g;
+ $n2ntunmtu[1] =~ s/\n|\r//g;
+ $n2nremsub[1] =~ s/\n|\r//g;
